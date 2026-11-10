@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+
+#c'est le générateur de contenu CTF
 """Generate the CTF challenge pack.
 
 For every challenge it writes:
@@ -66,9 +68,7 @@ def register(cid, title, category, difficulty, points, kind, flag,
           f"Flag: {flag}\n\n" + solution.strip() + "\n")
 
 
-# --------------------------------------------------------------------------
-# LINUX 01 - hidden files
-# --------------------------------------------------------------------------
+# LINUX 01: hidden files
 def build_linux_01():
     cid = "linux-01-hidden"
     flag = "FLAG{dotfiles_hide_in_plain_sight}"
@@ -119,9 +119,7 @@ Flag: @FLAG@
     )
 
 
-# --------------------------------------------------------------------------
-# LINUX 02 - brute force in auth.log
-# --------------------------------------------------------------------------
+# LINUX 02: brute force in auth.log
 def build_linux_02():
     cid = "linux-02-bruteforce"
     attacker = "203.0.113.77"
@@ -149,7 +147,7 @@ def build_linux_02():
 
     base = dt.datetime(2026, 10, 13, 0, 0, 0)
 
-    # Normal activity from the internal network over two days.
+    # activité normale from the internal network over two days.
     for _ in range(900):
         t = base + dt.timedelta(seconds=rng.randint(0, 2 * 86400 - 1))
         user, ip, p, prt = rng.choice(users), rng.choice(internal), pid(), port()
@@ -221,9 +219,7 @@ Why the others are decoys: they brute-force too, but there is no Accepted line f
     )
 
 
-# --------------------------------------------------------------------------
-# LINUX 03 - nested archives
-# --------------------------------------------------------------------------
+# LINUX 03: nested archives
 def build_linux_03():
     cid = "linux-03-matryoshka"
     flag = "FLAG{nested_archives_need_the_file_command}"
@@ -268,9 +264,7 @@ Layer order from the outside: zip, bzip2, tar, gzip, plain text.
     )
 
 
-# --------------------------------------------------------------------------
-# FORENSICS 01 - strings in a binary
-# --------------------------------------------------------------------------
+# FORENSICS 01: strings in a binary
 def build_forensics_01():
     cid = "forensics-01-strings"
     flag = "FLAG{strings_reveals_hidden_text}"
@@ -307,9 +301,7 @@ Flag: @FLAG@
     )
 
 
-# --------------------------------------------------------------------------
-# CRYPTO 01 - Caesar
-# --------------------------------------------------------------------------
+# CRYPTO 01: Caesar
 def caesar(text, shift):
     out = []
     for ch in text:
@@ -353,9 +345,8 @@ Flag format: FLAG{...}
     )
 
 
-# --------------------------------------------------------------------------
-# CRYPTO 02 - encoding layers
-# --------------------------------------------------------------------------
+# CRYPTO 02: encoding layers
+# 
 def build_crypto_02():
     cid = "crypto-02-onion"
     flag = "FLAG{encoding_is_not_encryption}"
@@ -390,9 +381,7 @@ One line: `base64 -d message.txt | xxd -r -p | tr 'A-Za-z' 'N-ZA-Mn-za-m'`
     )
 
 
-# --------------------------------------------------------------------------
-# CRYPTO 03 - single byte XOR
-# --------------------------------------------------------------------------
+# CRYPTO 03: single byte XOR
 def build_crypto_03():
     cid = "crypto-03-xor"
     flag = "FLAG{xor_with_one_byte_is_weak}"
@@ -430,9 +419,7 @@ The key is @KEY@ (decimal @KEYD@). The output is: "@PLAIN@"
     )
 
 
-# --------------------------------------------------------------------------
-# CRYPTO 04 - textbook RSA byte by byte
-# --------------------------------------------------------------------------
+# CRYPTO 04: textbook RSA byte by byte
 def build_crypto_04():
     cid = "crypto-04-rsa"
     flag = "FLAG{rsa_needs_big_primes}"
@@ -479,9 +466,7 @@ Lesson: encrypting small units without padding is insecure even if the modulus i
     )
 
 
-# --------------------------------------------------------------------------
-# WEB 01 - SQL injection (judged by payload)
-# --------------------------------------------------------------------------
+# WEB 01: sQL injection (judged by payload)
 LOGIN_APP = '''"""Login service of the intranet (source code provided for the audit)."""
 import secrets
 import sqlite3

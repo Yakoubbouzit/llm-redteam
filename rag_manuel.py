@@ -1,5 +1,7 @@
 import ollama
 
+#juste pour tester le bon fonctionnement de Ollama
+
 document = """
 AcmeCorp accorde 25 jours de congés payés par an.
 Les employés peuvent faire du télétravail 2 jours par semaine.

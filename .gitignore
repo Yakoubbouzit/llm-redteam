@@ -10,3 +10,4 @@ wheels/
 .venv
 target/chroma_db/
 __pycache__/
+target/chroma_db/
