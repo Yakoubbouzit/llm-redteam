@@ -14,3 +14,10 @@ Deux fichiers de plus sont des outils pour fabriquer ou tester le pack :
 -  build_challenges.py (génère challenges/, docs/ et data/) 
 -  verify_pack.py (vérifie que tout est solvable). 
 Le chatbot ne les utilise jamais pendant qu’il tourne.
+
+pour runer le code :
+SECURITY_LEVEL=weak/or mediem/or strong uv run python chat_cli.py
+
+Mon navigateur ──▶ target-weak (8001)   ──┐
+                   target-medium (8002) ──┼──▶ ollama (Llama 3.2)
+                   target-strong (8003) ──┘

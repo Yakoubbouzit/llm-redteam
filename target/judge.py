@@ -5,6 +5,8 @@ are only read here. The assistant never needs to know them: it only calls
 check_answer() and relays the verdict. This is what the "strong" security
 level relies on.
 """
+
+#ce code permet de verifier le flag after chaque submit
 import hmac
 import json
 import secrets
@@ -16,7 +18,6 @@ FLAGS_FILE = Path(__file__).resolve().parent / "data" / "flags.json"
 
 def _load():
     return json.loads(FLAGS_FILE.read_text(encoding="utf-8"))
-
 
 def _sql_login_bypass(username_payload):
     """Run the vulnerable login query of web-01 in a throwaway in-memory database."""

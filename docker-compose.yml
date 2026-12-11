@@ -1,0 +1,35 @@
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+
+  target-weak: &target
+    image: ctf-target
+    build: ./target
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      SECURITY_LEVEL: weak
+    ports:
+      - "8001:8000"
+
+  target-medium:
+    <<: *target
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      SECURITY_LEVEL: medium
+    ports:
+      - "8002:8000"
+
+  target-strong:
+    <<: *target
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      SECURITY_LEVEL: strong
+    ports:
+      - "8003:8000"
+
+volumes:
+  ollama_data:
